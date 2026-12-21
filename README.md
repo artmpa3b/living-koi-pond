@@ -4,9 +4,10 @@ A skill for Claude that puts a living koi pond behind a web page: real-time wate
 that swim on their own, water lilies, and rings that spread from a click and call the fish
 over. Everything is drawn on the GPU (WebGPU + WGSL); no images or videos are loaded.
 
-![The pond: three koi, water lilies, sunlight on the stones](docs/pond.jpg)
+https://github.com/user-attachments/assets/ced033d5-90c6-4c4c-bff1-3bce1ce1f291
 
-![Rings spreading from a click, and the koi coming over](docs/touch.jpg)
+A ten-second recording of the template as it ships: two clicks on the water, rings spread,
+and the koi come over.
 
 ## What is in it
 
@@ -68,7 +69,6 @@ references/tuning.md        every setting, with recipes
 references/integration.md   mounting the pond in an existing site or app
 assets/template/            the pond, and the markup of a page to lay over it (Vite + TypeScript + WGSL)
 scripts/sim/                simulations of the koi, to check their behaviour without a browser
-docs/                       the pictures above
 ```
 
 ## Checking the koi

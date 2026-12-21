@@ -1,0 +1,226 @@
+/*
+ * The page over the pond: bar, hero text, actions, the three things the retreat offers.
+ *
+ * Two layouts. A wide window (16:10 and wider) is the main one: the text is a column on
+ * the left, the koi and the lilies keep to the rest (src/ui/hero.ts tells the scene how much
+ * that is). Anything narrower stacks the text top left, with the pond's whole view behind it.
+ */
+
+:root {
+  --cream: #f2ead8;                 /* text and filled buttons: paper in shade, not white */
+  --cream-soft: rgba(242, 234, 216, 0.8);
+  --moss: #17230f;                  /* text on cream */
+  --night: 6, 15, 8;                /* the pond's deepest shade, for scrims */
+  --sans: "Avenir Next", Avenir, "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --display: Avenir, "Avenir Next", "Century Gothic", "Segoe UI", system-ui, sans-serif;
+  --serif: Baskerville, "Baskerville Old Face", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --pad-x: clamp(20px, 4.8vw, 84px);
+  --title: clamp(40px, min(6.4vw, 10.6vh), 116px);
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--sans);
+  color: var(--cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#pond { transition: opacity 0.32s ease; }
+.is-cut #pond { opacity: 0; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- shade and foliage */
+
+.shade, .foliage, .site { position: fixed; inset: 0; }
+.shade, .foliage { pointer-events: none; transition: opacity 0.5s ease; }
+
+.shade {
+  background:
+    linear-gradient(180deg, rgba(var(--night), 0.62) 0, rgba(var(--night), 0.2) 14%, transparent 26%),
+    /* (as deep as the text reaches: src/ui/hero.ts measures it) */
+    radial-gradient(150% calc(var(--text-bottom, 70vh) * 1.5) at 0% 0%, rgba(var(--night), 0.9) 0, rgba(var(--night), 0.8) 36%, rgba(var(--night), 0.56) 58%, rgba(var(--night), 0.24) 80%, transparent 100%),
+    radial-gradient(120% 120% at 58% 46%, transparent 52%, rgba(var(--night), 0.5) 100%);
+}
+
+.sprig { position: absolute; width: clamp(180px, 30vw, 520px); height: auto; filter: blur(clamp(7px, 0.9vw, 15px)); will-change: transform; }
+.sprig--tl { top: -3vw; left: -3vw; opacity: 0.85; transform-origin: 0 0; animation: sway 13s ease-in-out infinite alternate; }
+.sprig--bl { display: none; bottom: -4vw; left: -4vw; opacity: 0.8; transform-origin: 0 100%; animation: sway 17s ease-in-out -6s infinite alternate; }
+.sprig--br { bottom: -4vw; right: -4vw; width: clamp(200px, 34vw, 600px); opacity: 0.92; transform-origin: 100% 100%; animation: sway 11s ease-in-out -3s infinite alternate; }
+
+@keyframes sway {
+  from { transform: rotate(-1.6deg) translate3d(0, 0, 0); }
+  to { transform: rotate(1.8deg) translate3d(0.5%, -0.6%, 0); }
+}
+
+/* ---------------------------------------------------------------- frame */
+
+.site {
+  display: flex; flex-direction: column;
+  pointer-events: none;                 /* the pond stays reachable between the controls */
+  transition: opacity 0.5s ease;
+}
+.site a, .site button { pointer-events: auto; }
+
+.bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: clamp(16px, 3.4vh, 34px) calc(var(--pad-x) * 0.6) 0 calc(var(--pad-x) * 0.82);
+}
+
+.brand { display: inline-flex; align-items: center; gap: 0.7em; color: var(--cream); text-decoration: none; font-size: clamp(18px, 1.5vw, 25px); }
+.brand__mark { width: 2.25em; height: auto; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.brand__name { text-transform: uppercase; letter-spacing: 0.34em; margin-right: -0.34em; font-weight: 400; }
+
+.nav { display: none; gap: clamp(28px, 3.7vw, 64px); font-size: clamp(15px, 1.1vw, 18.5px); }
+.nav a, .menu__links a { color: var(--cream); text-decoration: none; }
+.nav a { position: relative; padding: 8px 0; }
+.nav a::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor;
+  transform: scaleX(0); transform-origin: 0 50%; transition: transform 0.35s var(--ease);
+}
+.nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+
+/* ---------------------------------------------------------------- buttons */
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.62em;
+  height: clamp(50px, 6.2vh, 60px); padding: 0 1.9em 0 1.85em; border-radius: 999px;
+  background: var(--cream); color: var(--moss); text-decoration: none; white-space: nowrap;
+  font: 500 clamp(16px, 1.14vw, 19px)/1 var(--sans);
+  transition: background-color 0.25s ease, transform 0.25s var(--ease);
+}
+.btn .arrow, .film__icon, .film-exit svg, .features svg { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+.btn .arrow { width: 1.2em; height: 1.2em; stroke-width: 1.7; transition: transform 0.3s var(--ease); }
+.btn:hover { background: #fffaf0; }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn:active { transform: scale(0.98); }
+.btn--bar { display: none; height: clamp(42px, 5vh, 48px); padding: 0 1.45em 0 1.5em; font-size: clamp(15px, 1.02vw, 17.5px); }
+
+.film, .menu-toggle, .film-exit {
+  display: inline-flex; align-items: center; gap: 0.75em; margin: 0; padding: 0; border: 0;
+  background: none; color: var(--cream); cursor: pointer; white-space: nowrap;
+  font: 400 clamp(15px, 1.02vw, 17.5px)/1 var(--sans);
+}
+.film { padding: 6px 10px 6px 0; }
+.film__icon { width: 2.35em; height: 2.35em; stroke-width: 1.2; transition: transform 0.3s var(--ease); }
+.film__play { fill: currentColor; stroke-width: 1; }
+.film:hover .film__icon { transform: scale(1.08); }
+
+.menu-toggle {
+  height: 44px; padding: 0 18px 0 16px; border: 1px solid rgba(242, 234, 216, 0.5); border-radius: 999px;
+  background: rgba(var(--night), 0.36); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.menu-toggle__lines { width: 16px; height: 7px; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transition: height 0.25s var(--ease); }
+.menu-toggle[aria-expanded="true"] .menu-toggle__lines { height: 0; border-bottom-width: 0; }
+
+:is(a, button):focus-visible { outline: 2px solid var(--cream); outline-offset: 4px; border-radius: 999px; }
+
+/* ---------------------------------------------------------------- hero: stacked (the default) */
+
+.hero {
+  flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: flex-start;
+  padding: clamp(18px, 6.5vh, 76px) var(--pad-x) clamp(20px, 4vh, 48px);
+}
+
+.hero__eyebrow {
+  display: flex; align-items: center; gap: 1em; margin: 0;
+  font-size: clamp(11.5px, 0.92vw, 15.5px); letter-spacing: 0.13em; text-transform: uppercase; color: var(--cream-soft);
+}
+.hero__eyebrow::before { content: ""; width: 1.7em; height: 1px; background: currentColor; }
+
+.hero__title {
+  margin: clamp(10px, 2.6vh, 30px) 0 0 -0.035em;
+  font: 300 var(--title)/0.95 var(--display); letter-spacing: -0.012em;
+  text-shadow: 0 2px 30px rgba(var(--night), 0.5);
+}
+.hero__title em { font: italic 400 1.07em/0.9 var(--serif); letter-spacing: -0.005em; }
+
+.hero__lead {
+  margin: clamp(12px, 3.6vh, 40px) 0 0; max-width: 21.5em;
+  font-size: clamp(16px, 1.27vw, 21.5px); line-height: 1.5; color: var(--cream);
+  text-wrap: pretty; text-shadow: 0 1px 16px rgba(var(--night), 0.7);
+}
+
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(20px, 2vw, 34px); margin-top: clamp(18px, 4.6vh, 50px); }
+
+.features {
+  display: flex; flex-wrap: wrap; gap: 12px clamp(20px, 3vw, 40px); margin: clamp(22px, 5vh, 54px) 0 0; padding: 0; list-style: none;
+  font-size: clamp(13.5px, 0.9vw, 15.5px); color: var(--cream); text-shadow: 0 1px 14px rgba(var(--night), 0.8);
+}
+.features li { display: flex; align-items: center; gap: 0.7em; white-space: nowrap; }
+.features svg { width: 1.9em; height: 1.9em; stroke-width: 1.15; }
+.features.is-tucked { visibility: hidden; }      /* no room between the text and the lilies */
+
+/* ---------------------------------------------------------------- wide: the text in a column on the left */
+
+@media (min-width: 900px) {
+  .nav { display: flex; }
+  .btn--bar { display: inline-flex; }
+  .menu-toggle { display: none; }
+}
+
+@media (min-aspect-ratio: 16/10) and (min-width: 1000px) {
+  .shade {
+    background:
+      linear-gradient(180deg, rgba(var(--night), 0.55) 0, rgba(var(--night), 0.16) 13%, transparent 24%),
+      linear-gradient(90deg, rgba(var(--night), 0.93) 0, rgba(var(--night), 0.86) 16%, rgba(var(--night), 0.62) 30%, rgba(var(--night), 0.26) 43%, transparent 56%),
+      radial-gradient(120% 130% at 62% 46%, transparent 50%, rgba(var(--night), 0.52) 100%);
+  }
+  .sprig--bl { display: block; }                 /* (elsewhere the lilies float in that corner) */
+  .hero { padding-top: clamp(20px, 15.2vh, 170px); padding-bottom: clamp(22px, 11.5vh, 120px); }
+  .features { margin-top: auto; padding-top: 20px; gap: clamp(34px, 4.3vw, 76px); }
+  .features li { flex-direction: column; gap: 0.95em; text-align: center; }
+  .features svg { width: 2.5em; height: 2.5em; }
+}
+
+/* ---------------------------------------------------------------- the menu of narrow windows */
+
+.menu {
+  position: fixed; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; gap: 44px;
+  padding: 96px var(--pad-x) 40px; background: rgba(var(--night), 0.9);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.menu[hidden] { display: none; }
+.menu__links { display: grid; gap: 6px; }
+.menu__links a { padding: 8px 0; font: 300 clamp(34px, 9vw, 52px)/1.1 var(--display); letter-spacing: -0.01em; }
+.menu .btn { align-self: flex-start; }
+.menu-open .site { z-index: 4; }                /* the bar, with its Close, stays above the menu */
+.menu-open .hero { visibility: hidden; }
+@media (min-width: 900px) { .menu { display: none; } }
+
+/* ---------------------------------------------------------------- the film: the pond alone */
+
+.is-film .site, .is-film .shade, .is-film .foliage { opacity: 0; }
+.is-film .site a, .is-film .site button { pointer-events: none; }
+
+.film-exit {
+  position: fixed; left: 50%; bottom: clamp(18px, 4vh, 40px); z-index: 2; transform: translateX(-50%);
+  height: 44px; padding: 0 20px 0 16px; border-radius: 999px; background: rgba(var(--night), 0.58);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  animation: appear 0.6s 0.5s both;
+}
+.film-exit[hidden] { display: none; }
+.film-exit svg { width: 1.1em; height: 1.1em; stroke-width: 1.7; }
+.film-exit:hover { background: rgba(var(--night), 0.78); }
+
+/* ---------------------------------------------------------------- arriving: the pond first, then the words */
+
+.js .bar, .js .hero > * { opacity: 0; }
+.is-ready .bar { animation: appear 1.1s 0.15s both; }
+.is-ready .hero > * { animation: rise 1.15s calc(0.35s + var(--i, 0) * 0.11s) var(--ease) both; }
+
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes rise { from { opacity: 0; transform: translate3d(0, 18px, 0); } to { opacity: 1; transform: none; } }
+
+.no-ui .site, .no-ui .shade, .no-ui .foliage, .no-ui .menu, .no-ui .film-exit { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sprig { animation: none; }
+  .is-ready .hero > * { animation-name: appear; }
+  .btn, .btn .arrow, .film__icon, .nav a::after { transition: none; }
+}

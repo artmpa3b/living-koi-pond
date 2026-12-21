@@ -1,0 +1,148 @@
+<!--
+  A page to lay over the pond. Paste all of this into index.html, right after the <canvas>, and
+  write your own words where a comment says what goes there. Delete the blocks you do not need
+  (the bar's button, the second action, the row of features ...); the layout copes.
+
+  Its look is in src/ui/hero.css (colours and fonts are custom properties at the top).
+  src/ui/hero.ts reads these classes: .hero, .features, .film, .film-exit, .menu-toggle, .menu.
+  Rename them in both places or not at all.
+
+  This file is not part of the build: it is only here to be copied from.
+-->
+
+<!-- darkens the pond where the text stands -->
+<div class="shade" aria-hidden="true"></div>
+
+<!-- leaves close to the lens, out of focus, stirring in the wind -->
+<div class="foliage" aria-hidden="true">
+  <svg class="sprig sprig--tl" viewBox="0 0 400 400">
+    <g fill="#17361a">
+      <path d="M-10 40C70 20 150 60 210 150C120 150 40 110-10 40Z"/>
+      <path d="M40-20C110 0 150 60 150 140C90 110 50 50 40-20Z"/>
+      <path d="M-20 150C50 140 110 180 140 260C70 250 10 210-20 150Z"/>
+    </g>
+    <g fill="#24502a">
+      <path d="M120-10C200 10 260 70 280 160C200 140 140 80 120-10Z"/>
+      <path d="M-10 250C40 250 90 290 100 360C50 340 10 300-10 250Z"/>
+    </g>
+  </svg>
+  <svg class="sprig sprig--bl" viewBox="0 0 400 400">
+    <g fill="#1b3f1f">
+      <path d="M-20 300C60 250 150 270 220 340C130 370 40 350-20 300Z"/>
+      <path d="M20 420C40 340 100 290 190 280C170 360 110 410 20 420Z"/>
+    </g>
+    <g fill="#2a5a2c">
+      <path d="M-30 220C30 190 110 210 150 270C80 290 10 270-30 220Z"/>
+    </g>
+  </svg>
+  <svg class="sprig sprig--br" viewBox="0 0 400 400">
+    <g fill="#3f7d2a">
+      <path d="M420 250C330 220 250 250 200 330C290 350 370 320 420 250Z"/>
+      <path d="M430 120C350 120 290 170 270 250C350 240 410 190 430 120Z"/>
+    </g>
+    <g fill="#6aa83a">
+      <path d="M410 330C330 290 240 310 180 380C270 410 360 390 410 330Z"/>
+      <path d="M330 420C320 350 270 300 190 290C200 360 250 410 330 420Z"/>
+    </g>
+    <g fill="#8cc24e">
+      <path d="M440 400C390 350 320 340 260 370C310 410 380 420 440 400Z"/>
+    </g>
+  </svg>
+</div>
+
+<div class="site" id="top">
+  <header class="bar">
+    <a class="brand" href="#top" aria-label="Home">
+      <!-- your mark: an inline SVG drawn with strokes, about 56 x 36 (class="brand__mark") -->
+      <span class="brand__name"><!-- the name --></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <a href="#"><!-- link --></a>
+      <a href="#"><!-- link --></a>
+      <a href="#"><!-- link --></a>
+    </nav>
+
+    <a class="btn btn--bar" href="#">
+      <!-- the bar's button -->
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+    </a>
+
+    <!-- narrow windows: opens the menu below. data-close is its label while the menu is open -->
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-close="Close">
+      <span class="menu-toggle__lines" aria-hidden="true"></span>
+      Menu
+    </button>
+  </header>
+
+  <!-- the children of .hero arrive one after another: --i is their place in that order -->
+  <main class="hero">
+    <!-- optional, a short line above the headline: <p class="hero__eyebrow" style="--i: 0"></p> -->
+    <h1 class="hero__title" style="--i: 0"><!-- the headline; <br> breaks it, <em> sets a word in the italic serif --></h1>
+    <p class="hero__lead" style="--i: 1"><!-- a sentence or two --></p>
+
+    <div class="hero__actions" style="--i: 2">
+      <a class="btn" href="#">
+        <!-- the main action -->
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+      </a>
+      <!-- optional: hides the page and shows the pond alone; Escape or .film-exit brings it back -->
+      <button class="film" type="button" aria-describedby="film-hint">
+        <svg class="film__icon" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="18.5"/>
+          <path class="film__play" d="M17 13.5L26.5 20L17 26.5Z"/>
+        </svg>
+        <!-- its label -->
+      </button>
+      <span id="film-hint" class="visually-hidden">Hides the page and shows the pond alone. Press Escape to come back.</span>
+    </div>
+
+    <!-- optional: up to three or four short points, each an icon (40 x 40, strokes) and a few words -->
+    <ul class="features" style="--i: 3">
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="22" rx="4.5" ry="2.6"/>
+          <ellipse cx="20" cy="22" rx="10.5" ry="6"/>
+          <ellipse cx="20" cy="22" rx="16.5" ry="9.6"/>
+        </svg>
+        <!-- point -->
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M19 35V23"/>
+          <path d="M19 24c0-9.5 6.5-15.5 17-16.5C36 18 30 24 19 24Z"/>
+          <path d="M19 24c5-5.5 9.5-9.5 14.5-13"/>
+          <path d="M19 29.5c0-5.5-4.5-9.5-12.5-10C6.5 25.5 11 29.5 19 29.5Z"/>
+        </svg>
+        <!-- point -->
+      </li>
+      <li>
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="20" cy="30.5" rx="13.5" ry="5"/>
+          <ellipse cx="20" cy="20" rx="9.5" ry="4.3"/>
+          <ellipse cx="20" cy="10.5" rx="5.8" ry="3.7"/>
+        </svg>
+        <!-- point -->
+      </li>
+    </ul>
+  </main>
+</div>
+
+<!-- the menu of narrow windows: the same links as the bar -->
+<div class="menu" id="menu" hidden>
+  <nav class="menu__links" aria-label="Main">
+    <a href="#"><!-- link --></a>
+    <a href="#"><!-- link --></a>
+    <a href="#"><!-- link --></a>
+  </nav>
+  <a class="btn" href="#">
+    <!-- the bar's button -->
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+  </a>
+</div>
+
+<!-- shown only while the pond is alone (after .film) -->
+<button class="film-exit" type="button" hidden>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+  <!-- the way back -->
+</button>

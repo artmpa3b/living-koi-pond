@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1a0d">
+  <meta name="description" content="A living koi pond drawn in real time. Click the water and the koi come over.">
+  <title>Living koi pond</title>
+  <style>
+    /* enough to paint the first frame; the rest is in src/ui/hero.css */
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #0b1a0d; }
+    #pond { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
+    .gpu-error { position: fixed; right: 20px; bottom: 20px; max-width: 34ch; padding: 14px 18px; border-radius: 14px;
+      background: rgba(6, 15, 8, 0.82); color: #f2ead8; font: 14px/1.5 system-ui, sans-serif; z-index: 5; }
+  </style>
+  <script>
+    // a page laid over the pond waits for it (src/ui/hero.ts lets its words in); should the pond
+    // never come, they arrive anyway
+    document.documentElement.classList.add('js');
+    setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 4000);
+  </script>
+</head>
+<body>
+  <canvas id="pond" aria-label="A clear koi pond seen from directly above: three koi swim among water lilies, sunlight rippling over river stones"></canvas>
+
+  <!--
+    The pond alone. To lay a page over it (a bar, a headline, buttons), paste the markup of
+    page-layer.html here and write your own words into it: its look (src/ui/hero.css) and the
+    code that keeps the koi clear of the text (src/ui/hero.ts) are already in place.
+  -->
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -95,15 +95,6 @@ Each prints one line of numbers; the header of each test says what is healthy.
   heading away in six to twelve. They do not turn on the spot, on purpose.
 - The page's type uses fonts already on the reader's machine.
 
-## По-русски
-
-Скил для Claude: живой пруд с карпами кои как фон первого экрана сайта. Вода, рыбы, кувшинки
-и круги от клика рисуются в реальном времени на WebGPU, без картинок и видео. Установка:
-клонируйте репозиторий в `~/.claude/skills/living-koi-pond` (или скачайте файл
-`living-koi-pond.skill` из последнего релиза и загрузите его в приложении Claude) и попросите
-Claude «сделать пруд с карпами за первым экраном сайта». Шаблон можно использовать и без
-Claude: он лежит в `assets/template` и показывает чистый пруд, без текстов-заглушек.
-
 ## Licence
 
 MIT. See [LICENSE](LICENSE).
